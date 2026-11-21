@@ -19,6 +19,8 @@ XP = D("x_posts.json") if os.path.exists(os.path.join(ROOT, "data", "x_posts.jso
 OUT = os.path.join(ROOT, "docs")
 BASE = S["site_url"].rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
+# ♡の数を取った日（ランキングの「時点」はビルドした日ではなくこの日。2026-11-21 本人「ランキングって変わってない？」）
+FAV_DATE = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, "data", "heroines.json"))).isoformat()
 esc = lambda s: html.escape(str(s or ""), quote=True)
 
 # ---------- データ整理 ----------
@@ -213,7 +215,7 @@ for i, h in enumerate(ranked, 1):
     rows.append('<li class="crow%s"><span class="cr-n">%d<small>位</small></span>%s</li>' % (" top" if n <= 3 else "", n, card(h, work=True)))
 body = (hero + '<section class="intro"><h2>キャラ人気ランキング</h2><p class="lead">ヒロイン一人ひとりの人気で並べました。'
         '数字は、世界中のアニメファンが AniList で「お気に入り」に登録した人数です（%s 時点）。%d人のうち、あなたの推しは何位にいますか？</p></section>'
-        % (TODAY, N_HER) + TOOLS + '<ol class="rank-list">%s</ol>' % "".join(rows)
+        % (FAV_DATE, N_HER) + TOOLS + '<ol class="rank-list">%s</ol>' % "".join(rows)
         + '<script>window.PICKS=%s;</script>' % json.dumps(picks, ensure_ascii=False))
 page("index.html", S["seo_title"], S["description"], body)
 
