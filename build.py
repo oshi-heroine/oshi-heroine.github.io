@@ -32,6 +32,9 @@ WORKS = sorted(WORKS.values(), key=lambda w: w["rank"])
 for w in WORKS:
     w["list"].sort(key=lambda h: (h["role"] != "main", -h["fav"]))
 N_WORKS, N_HER = len(WORKS), len(H)
+# 2026-12-03 site-improve-daily: 検索で表示されてもクリック 0 → 題の先頭を検索される言葉（人気ランキング）に。数字は毎回数えた本当の値
+if S.get("seo_title_tpl"): S["seo_title"] = S["seo_title_tpl"].format(nh=N_HER, nw=N_WORKS, name=S["name"])
+if S.get("description_tpl"): S["description"] = S["description_tpl"].format(nh=N_HER, nw=N_WORKS)
 N_SUB = sum(1 for h in H if h["role"] == "sub")
 
 PALETTE = ["#ff6fa5", "#8b7bff", "#3fb8ff", "#ff9f43", "#2ed3a0", "#f368e0", "#ffd166", "#5ad1e6"]
